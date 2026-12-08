@@ -315,7 +315,9 @@ enum StartupError {
     #[error("{0}")]
     BucketUploader(#[from] upload::BucketUploaderError),
     #[error("Uploads directory does not exist")]
-    NoUploadsDirectory
+    NoUploadsDirectory,
+    #[error("{0}")]
+    JwtError(#[from] jwt::Error)
 }
 
 async fn run() -> Result<(), StartupError> {
@@ -362,7 +364,7 @@ async fn run() -> Result<(), StartupError> {
     };
 
     let state = AppState {
-        key: Arc::new(DecodingKey::from_secret(config.jwt_key.as_bytes())),
+        key: Arc::new(DecodingKey::from_secret(config.jwt_key.as_bytes())?),
         core: Arc::new(core) as CoreArc,
         admins: Arc::new(admins),
         discourse_update_config: Arc::new(duc)
@@ -982,7 +984,7 @@ mod test {
 
     fn test_state() -> AppState {
         AppState {
-            key: Arc::new(DecodingKey::from_secret(KEY)),
+            key: Arc::new(DecodingKey::from_secret(KEY).unwrap()),
             core: Arc::new(TestCore {}) as CoreArc,
             admins: Arc::new(vec![User(5)]),
             discourse_update_config: Default::default()
@@ -990,7 +992,7 @@ mod test {
     }
 
     fn token(uid: i64) -> String {
-        let ekey = EncodingKey::from_secret(KEY);
+        let ekey = EncodingKey::from_secret(KEY).unwrap();
         let token = jwt::issue(&ekey, uid, 0, 899999999999).unwrap();
         format!("Bearer {token}")
     }

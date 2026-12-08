@@ -383,7 +383,7 @@ mod test {
     }
 
     fn token(key: &[u8], claims: &Claims) -> String {
-        let ekey = EncodingKey::from_secret(key);
+        let ekey = EncodingKey::from_secret(key).unwrap();
         let token = jwt::issue(
             &ekey,
             claims.sub,
@@ -396,7 +396,7 @@ mod test {
     #[tokio::test]
     async fn claims_from_request_parts_ok() {
         let exp = bob_ok();
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -417,7 +417,7 @@ mod test {
     #[tokio::test]
     async fn claims_from_request_parts_expired() {
         let exp = bob_expired();
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -436,7 +436,7 @@ mod test {
     #[tokio::test]
     async fn claims_from_request_parts_wrong_key() {
         let exp = bob_ok();
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -454,7 +454,7 @@ mod test {
 
     #[tokio::test]
     async fn claims_from_request_parts_no_token() {
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -472,7 +472,7 @@ mod test {
 
     #[tokio::test]
     async fn claims_from_request_parts_no_auth_header() {
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -490,7 +490,7 @@ mod test {
     #[tokio::test]
     async fn user_from_request_parts_ok() {
         let exp = bob_ok();
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -509,7 +509,7 @@ mod test {
     #[tokio::test]
     async fn user_from_request_parts_expired() {
         let exp = bob_expired();
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -528,7 +528,7 @@ mod test {
     #[tokio::test]
     async fn user_from_request_parts_wrong_key() {
         let exp = bob_ok();
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -546,7 +546,7 @@ mod test {
 
     #[tokio::test]
     async fn user_from_request_parts_no_token() {
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -564,7 +564,7 @@ mod test {
 
     #[tokio::test]
     async fn user_from_request_parts_no_auth_header() {
-        let dkey = Arc::new(DecodingKey::from_secret(KEY));
+        let dkey = Arc::new(DecodingKey::from_secret(KEY).unwrap());
 
         let request = Request::builder()
             .method(Method::GET)
@@ -581,7 +581,7 @@ mod test {
 
     fn make_state(core: impl Core + Send + Sync + 'static) -> AppState {
         AppState {
-            key: Arc::new(DecodingKey::from_secret(KEY)),
+            key: Arc::new(DecodingKey::from_secret(KEY).unwrap()),
             core: Arc::new(core) as CoreArc,
             admins: Arc::new(vec![]),
             discourse_update_config: Default::default()

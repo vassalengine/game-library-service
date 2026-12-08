@@ -16,8 +16,8 @@ pub struct Claims {
 pub struct DecodingKey(jsonwebtoken::DecodingKey);
 
 impl DecodingKey {
-    pub fn from_secret(secret: &[u8]) -> Self {
-        DecodingKey(jsonwebtoken::DecodingKey::from_secret(secret))
+    pub fn from_secret(secret: &[u8]) -> Result<Self, Error> {
+        Ok(DecodingKey(jsonwebtoken::DecodingKey::from_secret(secret)?))
     }
 }
 
@@ -35,8 +35,8 @@ pub fn verify(token: &str, key: &DecodingKey) -> Result<Claims, Error> {
 pub struct EncodingKey(jsonwebtoken::EncodingKey);
 
 impl EncodingKey {
-    pub fn from_secret(secret: &[u8]) -> Self {
-        EncodingKey(jsonwebtoken::EncodingKey::from_secret(secret))
+    pub fn from_secret(secret: &[u8]) -> Result<Self, Error> {
+        Ok(EncodingKey(jsonwebtoken::EncodingKey::from_secret(secret)?))
     }
 }
 
