@@ -73,9 +73,9 @@ dependencies = [
 
 [[package]]
 name = "async-tempfile"
-version = "0.8.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "64782aa61953a4fa6f6ddc6b510942adffa37315f1cbf8ca7a96fdc990f913d5"
+checksum = "5a6a3aa1882c5124834bfd0f3012c0f6385fe08b512570ee8414a653d5d6e70c"
 dependencies = [
  "tokio",
 ]
