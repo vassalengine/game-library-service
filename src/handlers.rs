@@ -1,4 +1,4 @@
-use async_tempfile::TempFile;
+use async_tempfile::TokioTempFile;
 use axum::{
     body::Bytes,
     extract::{Path, Request, State},
@@ -364,7 +364,7 @@ async fn stream_to_temp_file<S>(
     filename: &str,
     upload_dir: &std::path::Path,
     stream: S
-) -> Result<(TempFile, u64, String), AppError>
+) -> Result<(TokioTempFile, u64, String), AppError>
 where
     S: Stream<Item = Result<Bytes, io::Error>> + Send + Unpin + 'static
 {
@@ -372,7 +372,7 @@ where
     let filename = safe_filename(filename)
         .or(Err(AppError::MalformedQuery))?;
 
-    let mut file = TempFile::new_in(upload_dir)
+    let mut file = TokioTempFile::new_in(upload_dir)
         .await
         .map_err(|e| AppError::InternalError(e.to_string()))?;
 
